@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>stuff you have right now</title>
+</head>
+<body>
+    <h1>online pantry</h1>
+
+    <form id="add-form">
+        <input id="new-ingredient" placeholder="new ingredient" required>
+        <button>add</button>
+    </form>
+
+    <div id="pantry"></div>
+
+    <script>
+        const ingredients = [
+            {"name": "Rice", "status": "out"},
+            {"name": "Eggs", "status": "available"},
+            {"name": "Milk", "status": "low"}
+        ];
+        const pantry = document.getElementById("pantry");
+
+        function showIngredient(item) {
+            pantry.insertAdjacentHTML("beforeend",
+            `<fieldset>
+                <legend>${item.name}</legend>
+                <label><input type="radio" name="${item.name}" value="available" ${item.status === "available" ? "checked" : ""}> available </label>
+                <label><input type="radio" name="${item.name}" value="low" ${item.status === "low" ? "checked" : ""}> low </label>
+                <label><input type="radio" name="${item.name}" value="out" ${item.status === "out" ? "checked" : ""}> out </label>
+            </fieldset>`);
+        }
+
+        ingredients.forEach(showIngredient);
+
+        const form = document.getElementById("add-form");
+        const input = document.getElementById("new-ingredient");
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const item = { name: input.value.trim(), status: "out" };
+            const exists = ingredients.some(i => i.name.toLowerCase() === item.name.toLowerCase());
+            if (item.name && !exists) {
+                ingredients.push(item);
+                showIngredient(item);
+            }
+            form.reset();
+        });
+    </script>
+</body>
+</html>
