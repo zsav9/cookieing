@@ -9,4 +9,5 @@ online pantry and recipe helper for our kitchen ♡
 - saving data, db integration, etc
 - shopping list
 - recipe suggestions
+- cutest css ever (hopefully)
 - and more!
